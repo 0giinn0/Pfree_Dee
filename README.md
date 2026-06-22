@@ -12,6 +12,12 @@ PhreeDee is a desktop application for Windows, Linux, and Apple Silicon macOS.
 
 > Based on [Modly](https://github.com/lightningpixel/modly) by [Lightning Pixel](https://github.com/lightningpixel)
 
+| Link | Description |
+|------|-------------|
+| [Download](https://github.com/0giinn0/Pfree_Dee/releases/latest) | Latest release |
+| [Documentation](https://0giinn0.github.io/Pfree_Dee/) | Guides and API reference |
+| [Releases](https://github.com/0giinn0/Pfree_Dee/releases) | All versions |
+
 ---
 
 ## Download
