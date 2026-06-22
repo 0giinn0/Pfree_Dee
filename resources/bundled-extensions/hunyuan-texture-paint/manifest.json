@@ -1,0 +1,97 @@
+{
+  "id": "hunyuan-texture-paint",
+  "name": "Hunyuan Texture Paint",
+  "type": "process",
+  "source": "bundled://hunyuan-texture-paint",
+  "description": "Generates photorealistic PBR textures for any 3D mesh using Hunyuan3D-Paint (MIT). Takes a mesh + text prompt or reference image, outputs a fully textured GLB. Needs ~6-8 GB VRAM; CPU offloading enabled for lower-VRAM cards.",
+  "version": "1.0.0",
+  "author": "Tencent (bundled with PhreeDee)",
+  "trusted": true,
+  "builtin": true,
+  "vramGb": 8,
+  "entry": "generator.py",
+  "tags": ["texture", "mesh", "pbr", "paint"],
+  "nodes": [
+    {
+      "id": "generate",
+      "name": "Texture Paint",
+      "input": "mesh",
+      "output": "mesh",
+      "params_schema": [
+        {
+          "id": "prompt",
+          "label": "Texture Prompt",
+          "type": "string",
+          "default": "",
+          "tooltip": "Describe the desired texture (e.g. 'red leather with gold stitching'). Fallback if no reference image."
+        },
+        {
+          "id": "image_path",
+          "label": "Reference Image Path",
+          "type": "string",
+          "default": "",
+          "tooltip": "Optional: path to a reference image for texture guidance."
+        },
+        {
+          "id": "turbo",
+          "label": "Turbo Mode",
+          "type": "select",
+          "default": "on",
+          "options": [
+            { "value": "on", "label": "On (faster, less VRAM)" },
+            { "value": "off", "label": "Off (highest quality)" }
+          ],
+          "tooltip": "Turbo uses Hunyuan3D-Paint-Turbo for faster generation with less VRAM."
+        },
+        {
+          "id": "num_inference_steps",
+          "label": "Quality Steps",
+          "type": "int",
+          "default": 20,
+          "min": 10,
+          "max": 50,
+          "tooltip": "More steps = better quality but slower and more VRAM."
+        },
+        {
+          "id": "texture_resolution",
+          "label": "Texture Resolution",
+          "type": "select",
+          "default": 512,
+          "options": [
+            { "value": 512, "label": "512 (low VRAM)" },
+            { "value": 1024, "label": "1024 (standard)" }
+          ],
+          "tooltip": "Higher = more detailed textures but more VRAM."
+        },
+        {
+          "id": "max_num_views",
+          "label": "View Count",
+          "type": "int",
+          "default": 4,
+          "min": 2,
+          "max": 6,
+          "tooltip": "Number of render views. Fewer = less VRAM. 4 is a good balance."
+        },
+        {
+          "id": "guidance_scale",
+          "label": "Guidance Scale",
+          "type": "float",
+          "default": 7.5,
+          "min": 1.0,
+          "max": 15.0,
+          "step": 0.5,
+          "tooltip": "How closely to follow the prompt/image. 7.5 is standard."
+        },
+        {
+          "id": "seed",
+          "label": "Seed",
+          "type": "int",
+          "default": -1,
+          "min": -1,
+          "max": 4294967295,
+          "tooltip": "Seed for reproducibility. -1 = random."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "hunyuan3d-dit-v2-0-fast",
+  "name": "Hunyuan3D 2.0 Fast",
+  "type": "model",
+  "source": "bundled://hunyuan3d-dit-v2-0-fast",
+  "description": "Guidance-distilled full Hunyuan3D model. Fastest full-quality generation. ~10 GB VRAM.",
+  "version": "1.0.0",
+  "author": "Tencent (bundled with PhreeDee)",
+  "trusted": true,
+  "builtin": true,
+  "vramGb": 10,
+  "generator_class": "Hunyuan3DFullFastGenerator",
+  "tags": ["image-to-3d", "fast"],
+  "nodes": [
+    {
+      "id": "generate",
+      "name": "Generate Mesh",
+      "input": "image",
+      "output": "mesh",
+      "vramGb": 10,
+      "hf_repo": "tencent/Hunyuan3D-2",
+      "download_check": "hunyuan3d-dit-v2-0-fast",
+      "hf_skip_prefixes": [
+        "hunyuan3d-dit-v2-0/",
+        "hunyuan3d-dit-v2-0-turbo/",
+        "hunyuan3d-paint-v2-0/",
+        "hunyuan3d-paint-v2-0-turbo/",
+        "hunyuan3d-delight-v2-0/"
+      ],
+      "params_schema": [
+        {
+          "id": "num_inference_steps",
+          "label": "Quality",
+          "type": "select",
+          "default": 30,
+          "options": [
+            { "value": 10, "label": "Fast" },
+            { "value": 30, "label": "Balanced" },
+            { "value": 50, "label": "High" }
+          ]
+        },
+        {
+          "id": "octree_resolution",
+          "label": "Mesh Resolution",
+          "type": "select",
+          "default": 256,
+          "options": [
+            { "value": 256, "label": "Low (6 GB VRAM)" },
+            { "value": 512, "label": "Medium (10 GB VRAM)" },
+            { "value": 1024, "label": "High (16 GB VRAM)" }
+          ]
+        },
+        {
+          "id": "guidance_scale",
+          "label": "Guidance Scale",
+          "type": "float",
+          "default": 5.5,
+          "min": 1.0,
+          "max": 10.0,
+          "step": 0.5
+        },
+        {
+          "id": "seed",
+          "label": "Seed",
+          "type": "int",
+          "default": -1,
+          "min": -1,
+          "max": 4294967295
+        }
+      ]
+    }
+  ]
+}

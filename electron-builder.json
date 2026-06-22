@@ -1,0 +1,12 @@
+{
+  "extends": null,
+  "win": {
+    "signAndEditExecutable": false,
+    "sign": null
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "unicode": false
+  }
+}

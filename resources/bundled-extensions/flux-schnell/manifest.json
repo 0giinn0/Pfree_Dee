@@ -1,0 +1,79 @@
+{
+  "id": "flux-schnell",
+  "name": "FLUX.1-schnell",
+  "type": "process",
+  "source": "bundled://flux-schnell",
+  "description": "Best-quality open text-to-image model. Apache 2.0 licensed. Generates 1024x1024 images. Requires ~8-12 GB VRAM.",
+  "version": "1.0.0",
+  "author": "Black Forest Labs (bundled with PhreeDee)",
+  "trusted": true,
+  "builtin": true,
+  "vramGb": 12,
+  "entry": "generator.py",
+  "tags": ["text-to-image", "high-quality", "flux"],
+  "nodes": [
+    {
+      "id": "generate",
+      "name": "Generate Image",
+      "input": "text",
+      "output": "image",
+      "params_schema": [
+        {
+          "id": "prompt",
+          "label": "Prompt",
+          "type": "string",
+          "default": "",
+          "tooltip": "Describe the image you want to generate."
+        },
+        {
+          "id": "num_inference_steps",
+          "label": "Steps",
+          "type": "int",
+          "default": 4,
+          "min": 1,
+          "max": 50,
+          "tooltip": "FLUX.1-schnell works well with 2-8 steps (it's a distilled model)."
+        },
+        {
+          "id": "guidance_scale",
+          "label": "Guidance Scale",
+          "type": "float",
+          "default": 0.0,
+          "min": 0.0,
+          "max": 10.0,
+          "step": 0.5,
+          "tooltip": "FLUX uses 0.0 guidance by default (no CFG). Higher values may over-saturate."
+        },
+        {
+          "id": "width",
+          "label": "Width",
+          "type": "int",
+          "default": 1024,
+          "min": 512,
+          "max": 2048,
+          "step": 64,
+          "tooltip": "Output width. 1024 is native."
+        },
+        {
+          "id": "height",
+          "label": "Height",
+          "type": "int",
+          "default": 1024,
+          "min": 512,
+          "max": 2048,
+          "step": 64,
+          "tooltip": "Output height. 1024 is native."
+        },
+        {
+          "id": "seed",
+          "label": "Seed",
+          "type": "int",
+          "default": -1,
+          "min": -1,
+          "max": 4294967295,
+          "tooltip": "Seed for reproducibility. -1 = random."
+        }
+      ]
+    }
+  ]
+}

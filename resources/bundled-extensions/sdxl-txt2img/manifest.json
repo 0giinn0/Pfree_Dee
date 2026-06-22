@@ -1,0 +1,79 @@
+{
+  "id": "sdxl-txt2img",
+  "name": "Stable Diffusion XL",
+  "type": "process",
+  "source": "bundled://sdxl-txt2img",
+  "description": "High-quality text-to-image generation using SDXL. Native 1024x1024 output. Requires ~8 GB VRAM.",
+  "version": "1.0.0",
+  "author": "Stability AI (bundled with PhreeDee)",
+  "trusted": true,
+  "builtin": true,
+  "vramGb": 8,
+  "entry": "generator.py",
+  "tags": ["text-to-image", "sdxl", "high-quality"],
+  "nodes": [
+    {
+      "id": "generate",
+      "name": "Generate Image",
+      "input": "text",
+      "output": "image",
+      "params_schema": [
+        {
+          "id": "prompt",
+          "label": "Prompt",
+          "type": "string",
+          "default": "",
+          "tooltip": "Describe the image you want to generate."
+        },
+        {
+          "id": "num_inference_steps",
+          "label": "Steps",
+          "type": "int",
+          "default": 30,
+          "min": 10,
+          "max": 100,
+          "tooltip": "More steps = better quality but slower."
+        },
+        {
+          "id": "guidance_scale",
+          "label": "Guidance Scale",
+          "type": "float",
+          "default": 7.5,
+          "min": 1.0,
+          "max": 20.0,
+          "step": 0.5,
+          "tooltip": "How closely to follow the prompt. 7-9 is standard."
+        },
+        {
+          "id": "width",
+          "label": "Width",
+          "type": "int",
+          "default": 1024,
+          "min": 512,
+          "max": 2048,
+          "step": 64,
+          "tooltip": "Output width. 1024 is native for SDXL."
+        },
+        {
+          "id": "height",
+          "label": "Height",
+          "type": "int",
+          "default": 1024,
+          "min": 512,
+          "max": 2048,
+          "step": 64,
+          "tooltip": "Output height. 1024 is native for SDXL."
+        },
+        {
+          "id": "seed",
+          "label": "Seed",
+          "type": "int",
+          "default": -1,
+          "min": -1,
+          "max": 4294967295,
+          "tooltip": "Seed for reproducibility. -1 = random."
+        }
+      ]
+    }
+  ]
+}
